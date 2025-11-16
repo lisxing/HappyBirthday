@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生日惊喜 - 解锁</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* 星星背景 */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    .password-container {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 60px 50px;
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      max-width: 450px;
+      width: 90%;
+      animation: slideUp 0.8s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .password-container h1 {
+      color: #667eea;
+      font-size: 42px;
+      margin-bottom: 15px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .password-hint {
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 40px;
+      letter-spacing: 1px;
+    }
+
+    .input-group {
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 18px 20px;
+      border: 2px solid #e0e0e0;
+      border-radius: 15px;
+      font-size: 18px;
+      text-align: center;
+      letter-spacing: 3px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+    }
+
+    button {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+    }
+
+    button:active {
+      transform: translateY(-1px);
+    }
+
+    .error-msg {
+      color: #ff6b6b;
+      font-size: 14px;
+      margin-top: 20px;
+      display: none;
+      animation: shake 0.5s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    /* 响应式 */
+    @media (max-width: 768px) {
+      .password-container {
+        padding: 45px 35px;
+      }
+
+      .password-container h1 {
+        font-size: 32px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .password-container {
+        padding: 35px 25px;
+      }
+
+      .password-container h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  
+  <div class="password-container">
+    <h1>🎂 生日惊喜 🎂</h1>
+    <p class="password-hint">请输入生日密码解锁</p>
+    <div class="input-group">
+      <input type="password" id="passwordInput" placeholder="请输入生日（MMDD）" maxlength="4" autofocus>
+    </div>
+    <button id="unlockButton">解锁</button>
+    <p class="error-msg" id="errorMsg">❌ 密码错误，请重试</p>
+  </div>
+
+  <script>
+    // 生日密码（MMDD格式）
+    const BIRTHDAY_PASSWORD = '1117';
+
+    // 生成星星背景
+    function generateStars() {
+      const container = document.getElementById('stars');
+      for (let i = 0; i < 100; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        container.appendChild(star);
+      }
+    }
+
+    // 验证密码
+    function checkPassword() {
+      const input = document.getElementById('passwordInput').value;
+      const errorMsg = document.getElementById('errorMsg');
+
+      if (input === BIRTHDAY_PASSWORD) {
+        errorMsg.style.display = 'none';
+        // 密码正确，跳转到主页面
+        window.location.href = 'index.html';
+      } else {
+        errorMsg.style.display = 'block';
+        document.getElementById('passwordInput').value = '';
+        document.getElementById('passwordInput').focus();
+      }
+    }
+
+    // 点击按钮验证
+    document.getElementById('unlockButton').addEventListener('click', checkPassword);
+
+    // 回车键验证
+    document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        checkPassword();
+      }
+    });
+
+    // 页面加载时生成星星
+    window.addEventListener('load', () => {
+      generateStars();
+      document.getElementById('passwordInput').focus();
+    });
+  </script>
+</body>
+</html>

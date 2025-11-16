@@ -8,6 +8,143 @@ body {
   width: 100vw;
 }
 
+/* 密码验证页面样式 */
+.password-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.password-page.hidden {
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+
+.password-box {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 60px 50px;
+  border-radius: 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  max-width: 450px;
+  width: 90%;
+  animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.password-title {
+  color: #667eea;
+  font-size: 42px;
+  margin-bottom: 15px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.password-hint {
+  color: #666;
+  font-size: 16px;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+.password-input {
+  width: 100%;
+  padding: 18px 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 15px;
+  font-size: 18px;
+  text-align: center;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.password-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+}
+
+.password-btn {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+
+.password-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+}
+
+.password-btn:active {
+  transform: translateY(-1px);
+}
+
+.password-error {
+  color: #ff6b6b;
+  font-size: 14px;
+  margin-top: 20px;
+  display: none;
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .password-box {
+    padding: 45px 35px;
+  }
+
+  .password-title {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .password-box {
+    padding: 35px 25px;
+  }
+
+  .password-title {
+    font-size: 28px;
+  }
+}
+
 canvas {
   position: fixed;
   top: 0;

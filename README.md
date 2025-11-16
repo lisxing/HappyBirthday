@@ -106,4 +106,3 @@ npm run start
 2. 添加引导页
 3. 中文化
 4. 优化了一些细节
-# HappyBirthday

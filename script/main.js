@@ -2,6 +2,48 @@ let audioUrl = ""
 let audio = null
 let isPlaying = false
 
+// 密码验证
+const BIRTHDAY_PASSWORD = '1117' // 生日密码 MMDD格式
+
+// 检查密码
+function checkPassword() {
+  const input = document.getElementById('passwordInput').value
+  const errorMsg = document.getElementById('passwordError')
+  const passwordPage = document.getElementById('passwordPage')
+
+  if (input === BIRTHDAY_PASSWORD) {
+    errorMsg.style.display = 'none'
+    // 密码正确，隐藏密码页面
+    passwordPage.classList.add('hidden')
+    setTimeout(() => {
+      passwordPage.style.display = 'none'
+    }, 800)
+  } else {
+    errorMsg.style.display = 'block'
+    document.getElementById('passwordInput').value = ''
+    document.getElementById('passwordInput').focus()
+  }
+}
+
+// 页面加载时设置密码验证
+window.addEventListener('load', () => {
+  const unlockButton = document.getElementById('unlockButton')
+  const passwordInput = document.getElementById('passwordInput')
+  
+  // 点击按钮验证
+  unlockButton.addEventListener('click', checkPassword)
+  
+  // 回车键验证
+  passwordInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+      checkPassword()
+    }
+  })
+  
+  // 自动聚焦到密码输入框
+  passwordInput.focus()
+})
+
 // Import the data to customize and insert them into page
 const fetchData = () => {
   fetch("customize.json")
