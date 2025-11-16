@@ -1,0 +1,30 @@
+{
+  "greeting": "美丽有气质的婷姐晚上好!",
+  "name": "婷姐!",
+  "greetingText": "真幸运呀遇到这么好的姐姐",
+  "wishText": "感谢这么长时间您的关照。",
+  "imagePath": "img/lydia2.png",
+  "text1": "今天是你的生日啊!!! :D",
+  "textInChatBox": "非常非常非常诚挚的祝你生日快乐！！！很多很多的快乐……",
+  "sendButtonLabel": "发送",
+  "text2": "生日送点什么好呢",
+  "text3": "想了一会",
+  "text4": "那就送串代码吧",
+  "text4Adjective": "特殊的日子里",
+  "text5Entry": "祝您，",
+  "text5Content": "永远健康\n永远年轻\n生活美好\n心想事成",
+  "smiley": ":)",
+  "bigTextPart1": "所",
+  "bigTextPart2": "以",
+  "wishHeading": "生日快乐啊!",
+  "outroText": "我希望你喜欢这个小小的惊喜!",
+  "replayText": "如果你喜欢的话，可以再看一次哦!或者……",
+  "outroSmiley": ":)",
+  "music": "./music/bgMusic.mp3",
+  "fonts": [
+    {
+      "name": "Ma Shan Zheng",
+      "path": "https://fonts.googleapis.com/css?family=Ma+Shan+Zheng&display=swap"
+    }
+  ]
+}
